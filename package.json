@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix client run dev --",
+    "test": "npm --prefix client run test -- && npm --prefix server run test --",
+    "build": "npm --prefix client run build --",
+    "lint": "npm --prefix client run lint --",
+    "preview": "npm --prefix client run preview --"
+  }
+}

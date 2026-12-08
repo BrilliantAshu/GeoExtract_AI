@@ -1,0 +1,23 @@
+{
+  "name": "geoextract-ai-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@e965/xlsx": "^0.20.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

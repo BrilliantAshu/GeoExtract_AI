@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geoextract.ai/schemas/ocr-ground-truth.schema.json",
+  "title": "GeoExtract OCR benchmark ground truth",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documentId",
+    "documentKind",
+    "imagePath",
+    "language",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "documentId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "description": "A random, non-identifying benchmark ID."
+    },
+    "documentKind": {
+      "enum": [
+        "printed_coordinate_table",
+        "handwritten_notebook"
+      ]
+    },
+    "imagePath": {
+      "type": "string",
+      "pattern": "^(printed|handwritten|source-images)/[^\\\\]+\\.(jpg|jpeg|png)$",
+      "description": "A relative path to an original image inside this private benchmark workspace. Do not use absolute paths."
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 20
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recordId",
+        "sourcePage",
+        "originalText",
+        "sequenceNumber",
+        "pointName",
+        "coordinateValues",
+        "uncertain",
+        "verified",
+        "verifiedAt"
+      ],
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceRow": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "originalText": {
+          "type": "string",
+          "description": "A manual transcription of the complete visible line, preserving punctuation and spacing where practical."
+        },
+        "sequenceNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "For example, the number in `1)`; never copy it into pointName."
+        },
+        "pointName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The point identifier exactly as written, or null when absent/unreadable."
+        },
+        "coordinateValues": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "description": "Value in document order; retain decimal separator, precision, and trailing zeros."
+          },
+          "description": "Values in observed order only; this list does not assign X/Y/Z axes."
+        },
+        "uncertain": {
+          "type": "boolean",
+          "description": "True when any visible content could not be transcribed confidently."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "verified": {
+          "const": true
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
